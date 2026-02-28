@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNA CITY | Streetwear Exclusivo</title>
+    <meta name="description" content="LUNA CITY - Ropa Urbana Premium. Colecciones exclusivas para la noche.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Outfit:wght@800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="shop.html">Tienda</a></li>
+                <li><a href="#gallery">Catálogo</a></li>
+            </ul>
+
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.png" alt="LUNA CITY"
+                        onerror="this.src='https://placehold.co/100x100/111/fff?text=LC'">
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="shop.html" class="btn-chrome"
+                    style="padding: 0.6rem 1.5rem; font-size: 0.6rem; background: transparent; color: white; border: 1px solid #333;">COMPRAR
+                    AHORA</a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="animate">LUNA CITY</h1>
+            <p style="letter-spacing: 1rem; opacity: 0.4; margin-top: 2rem; font-size: 0.8rem; text-transform: uppercase;"
+                class="animate">LUJO URBANO NOCTURNO</p>
+            <div style="margin-top: 5rem;" class="animate">
+                <a href="shop.html" class="btn-chrome">Explorar Colección</a>
+            </div>
+        </section>
+
+        <!-- Featured Section -->
+        <section id="featured" class="container">
+            <h2 class="section-title">Últimos Lanzamientos</h2>
+            <div id="featured-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <!-- Cargado por JS -->
+            </div>
+        </section>
+
+        <!-- Gallery / Instagram -->
+        <section id="gallery" style="background: #030303;">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5rem;">
+                    <div>
+                        <h2 style="font-family: var(--font-heading); font-size: 2.5rem; text-transform: uppercase;">
+                            Catálogo Visual</h2>
+                        <p style="color: var(--text-muted); margin-top: 1rem;">@_.lunacity._ • Inspiración Urbana</p>
+                    </div>
+                    <a href="https://www.instagram.com/_.lunacity._/" target="_blank" class="btn-chrome"
+                        style="background: transparent; border: 1px solid #222; color: #fff;">Ver Perfil</a>
+                </div>
+
+                <div id="ig-preview"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+                    <!-- Imágenes de Ropa Urban/Streetwear reales -->
+                    <div class="product-image" style="aspect-ratio: 1/1; margin:0;"><img
+                            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop"
+                            alt="Hoodie Urbana"></div>
+                    <div class="product-image" style="aspect-ratio: 1/1; margin:0;"><img
+                            src="https://images.unsplash.com/photo-1523398002811-999aa8e9510e?q=80&w=600&auto=format&fit=crop"
+                            alt="Estilo Streetwear"></div>
+                    <div class="product-image" style="aspect-ratio: 1/1; margin:0;"><img
+                            src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=600&auto=format&fit=crop"
+                            alt="Playera Oversize"></div>
+                    <div class="product-image" style="aspect-ratio: 1/1; margin:0;"><img
+                            src="https://images.unsplash.com/photo-1617397989053-500b40eb9d8f?q=80&w=600&auto=format&fit=crop"
+                            alt="Chaqueta Nocturna"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <ul class="footer-links" style="padding-bottom:2rem; border-bottom: 1px solid #111; margin-bottom: 2rem;">
+                <li><a href="shop.html">Tienda</a></li>
+                <li><a href="#">Términos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+            <div style="color: #222; font-size: 0.7rem; letter-spacing: 0.3em; margin-bottom: 2rem;">LUNA CITY PREMIUM
+                STREETWEAR © 2026</div>
+            <a href="admin/index.html" class="admin-access">Acceso Terminal (Admin)</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        async function loadFeatured() {
+            const products = await window.ProductManager.getAll();
+            const grid = document.getElementById('featured-grid');
+            if (products.length === 0) {
+                grid.innerHTML = '<p style="color:#888;">No hay productos disponibles.</p>';
+            } else {
+                grid.innerHTML = products.slice(0, 3).map(p => createProductCard(p)).join('');
+            }
+        }
+        loadFeatured();
+    </script>
+</body>
+
+</html>

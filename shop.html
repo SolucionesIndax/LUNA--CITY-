@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIENDA | LUNA CITY</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Outfit:wght@800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <nav class="scrolled">
+        <div class="container nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="shop.html" class="active">Tienda</a></li>
+                <li><a href="index.html#gallery">Catálogo</a></li>
+            </ul>
+
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.png" alt="LUNA CITY"
+                        onerror="this.src='https://placehold.co/100x100/111/fff?text=LC'">
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 10rem;">
+        <section class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5rem;">
+                <h1 style="font-family: var(--font-heading); font-size: 3rem; text-transform: uppercase;">Colección</h1>
+                <div
+                    style="display: flex; gap: 1rem; color: #444; font-size: 0.7rem; letter-spacing: 0.1rem; text-transform: uppercase;">
+                    <span style="color: #fff; cursor: pointer;">Todo</span>
+                    <span style="cursor: pointer;">Sudaderas</span>
+                    <span style="cursor: pointer;">Playeras</span>
+                    <span style="cursor: pointer;">Accesorios</span>
+                </div>
+            </div>
+
+            <div id="shop-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4rem 2.5rem;">
+                <!-- Loaded by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="color: #222; font-size: 0.7rem; letter-spacing: 0.3em; margin-bottom: 2rem;">LUNA CITY PREMIUM
+                STREETWEAR © 2026</div>
+        </div>
+    </footer>
+
+    <script src="js/store.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        async function loadShop() {
+            const products = await window.ProductManager.getAll();
+            const grid = document.getElementById('shop-grid');
+            if (products.length === 0) {
+                grid.innerHTML = '<p style="color:#888;">El catálogo está vacío actualmente.</p>';
+            } else {
+                grid.innerHTML = products.map(p => createProductCard(p)).join('');
+            }
+        }
+        loadShop();
+    </script>
+</body>
+
+</html>

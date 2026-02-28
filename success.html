@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORDEN CONFIRMADA | LUNA CITY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body style="display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center;">
+
+    <div class="container animate">
+        <div style="font-size: 5rem; margin-bottom: 2rem;">⚡</div>
+        <h1 style="font-family: var(--font-heading); font-size: 3rem; text-transform: uppercase;">Orden Recibida</h1>
+        <p style="letter-spacing: 0.3em; color: #444; margin: 1rem 0 4rem;" id="order-id">ID DE TRANSACCIÓN: LC-000000
+        </p>
+        <p style="max-width: 500px; margin: 0 auto 5rem; color: #888;">Hemos procesado tu solicitud. Nuestro equipo
+            puede contactarte en breve para confirmar el stock y los detalles del envío según el método seleccionado.
+        </p>
+        <a href="index.html" class="btn-chrome">Volver al Inicio</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        if (id) document.getElementById('order-id').innerText = `ID DE TRANSACCIÓN: ${id}`;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL | LUNA CITY ADMIN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        body {
+            background: #000;
+            cursor: default;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #050505;
+            border-right: 1px solid #111;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 3rem 1.5rem;
+            z-index: 50;
+            overflow-y: auto;
+        }
+
+        .admin-main {
+            margin-left: 250px;
+            padding: 5rem;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+        }
+
+        .stat-card {
+            background: #080808;
+            border: 1px solid #111;
+            padding: 2rem;
+        }
+
+        .admin-nav-item {
+            display: block;
+            padding: 1rem;
+            color: #444;
+            font-size: 0.7rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .admin-nav-item:hover {
+            color: #fff;
+        }
+
+        .admin-nav-item.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            color: #444;
+            text-transform: uppercase;
+            border-bottom: 1px solid #111;
+        }
+
+        td {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid #080808;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            font-size: 0.6rem;
+            font-weight: 800;
+        }
+
+        .badge-processing {
+            background: #555;
+            color: #fff;
+        }
+
+        .badge-paid {
+            background: #004d40;
+            color: #1de9b6;
+        }
+
+        input,
+        select,
+        textarea {
+            background: #080808;
+            border: 1px solid #111;
+            color: white;
+            padding: 0.8rem;
+            width: 100%;
+            font-family: 'Inter';
+            font-size: 0.8rem;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #555;
+            outline: none;
+        }
+
+        #auth-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modal por encima de sidebar */
+        #item-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            background: #080808;
+            border: 1px solid #222;
+            padding: 4rem;
+            width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-body label {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 0.1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .modal-body .form-group {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sistema de Autenticación -->
+    <div id="auth-overlay">
+        <div style="text-align: center;">
+            <div style="font-family: 'Outfit'; font-size: 1.5rem; letter-spacing: 0.5rem; margin-bottom: 3rem;">TERMINAL
+                LUNA CITY</div>
+            <input type="password" id="admin-pass" placeholder="CLAVE DE ACCESO"
+                style="width: 250px; border: none; border-bottom: 1px solid #222; text-align: center; padding: 0.5rem; letter-spacing: 0.2rem;">
+            <p style="color: #444; font-size: 0.6rem; margin-top: 1rem;">Presiona ENTER</p>
+        </div>
+    </div>
+
+    <!-- Barra lateral -->
+    <aside class="admin-sidebar">
+        <div style="font-family: 'Outfit'; letter-spacing: 0.3rem; font-size: 1.2rem; margin-bottom: 5rem;"><a
+                href="../index.html" style="color:white; text-decoration:none;"><i class="fa-solid fa-arrow-left"
+                    style="font-size:0.8rem; margin-right:5px;"></i> LUNACITY</a></div>
+        <nav>
+            <a href="#" class="admin-nav-item active" onclick="showTab('dash')">Panel de Control</a>
+            <a href="#" class="admin-nav-item" onclick="showTab('catalog')">Catálogo</a>
+            <a href="#" class="admin-nav-item" onclick="showTab('orders')">Órdenes</a>
+            <a href="#" class="admin-nav-item" onclick="showTab('settings')">Configuración</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <!-- Tab Dashboard -->
+        <div id="tab-dash">
+            <h1 style="font-family: 'Outfit'; font-size: 2.5rem; margin-bottom: 4rem;">RENDIMIENTO GENERAL</h1>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div class="stat-card">
+                    <p style="color: #444; font-size: 0.6rem; margin-bottom: 1rem;">INGRESOS TOTALES</p>
+                    <h2 id="stat-revenue" style="font-size: 2rem;">$0.00</h2>
+                </div>
+                <div class="stat-card">
+                    <p style="color: #444; font-size: 0.6rem; margin-bottom: 1rem;">PEDIDOS</p>
+                    <h2 id="stat-orders" style="font-size: 2rem;">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p style="color: #444; font-size: 0.6rem; margin-bottom: 1rem;">NIVEL DE STOCK</p>
+                    <h2 id="stat-stock" style="font-size: 2rem;">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p style="color: #444; font-size: 0.6rem; margin-bottom: 1rem;">ESTADO MOTOR</p>
+                    <h2 style="font-size: 2rem; color: #1de9b6;">ACTIVO</h2>
+                </div>
+            </div>
+
+            <div
+                style="margin-top: 5rem; height: 300px; background: #030303; border: 1px solid #111; display: flex; align-items: center; justify-content: center; color: #222; font-size: 0.8rem; letter-spacing: 0.3em;">
+                GRÁFICOS EN DESARROLLO...
+            </div>
+        </div>
+
+        <!-- Tab Catálogo -->
+        <div id="tab-catalog" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4rem;">
+                <h1 style="font-family: 'Outfit'; font-size: 2.5rem;">INVENTARIO</h1>
+                <button class="btn-chrome" style="padding: 1rem 2rem; font-size: 0.6rem;"
+                    onclick="openAddModal()">AGREGAR PRODUCTO</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ARTÍCULO</th>
+                        <th>CATEGORÍA</th>
+                        <th>PRECIO (MXN)</th>
+                        <th>STOCK</th>
+                        <th>ESTADO</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-product-list"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab Órdenes -->
+        <div id="tab-orders" style="display: none;">
+            <h1 style="font-family: 'Outfit'; font-size: 2.5rem; margin-bottom: 4rem;">ÓRDENES RECIENTES</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>CLIENTE</th>
+                        <th>TOTAL</th>
+                        <th>FECHA</th>
+                        <th>ESTADO DE PAGO</th>
+                        <th>ADMINISTRAR</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-order-list"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab Configuración -->
+        <div id="tab-settings" style="display: none;">
+            <h1 style="font-family: 'Outfit'; font-size: 2.5rem; margin-bottom: 4rem;">AJUSTES DEL SITIO</h1>
+            <div class="stat-card" style="max-width: 600px;">
+                <div class="form-group">
+                    <label>TÍTULO PRINCIPAL (HERO)</label>
+                    <input type="text" id="s-hero-text">
+                </div>
+                <div class="form-group">
+                    <label>SUBTÍTULO</label>
+                    <input type="text" id="s-hero-sub">
+                </div>
+                <div class="form-group">
+                    <label>USUARIO INSTAGRAM</label>
+                    <input type="text" id="s-ig">
+                </div>
+                <div class="form-group">
+                    <label>NÚMERO WHATSAPP OBLIGATORIO (Ej: 3325933748 sin +52)</label>
+                    <input type="text" id="s-wa">
+                </div>
+                <button onclick="saveAdminSettings()" class="btn-chrome" style="width: 100%; margin-top: 1rem;">GUARDAR
+                    CAMBIOS</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Creación/Edición -->
+    <div id="item-modal">
+        <div class="modal-body">
+            <h3 id="modal-title" style="margin-bottom: 3rem; font-family: var(--font-heading); font-size: 2rem;">
+                MODIFICAR PRODUCTO</h3>
+
+            <input type="hidden" id="p-edit-id">
+
+            <div class="form-group">
+                <label>NOMBRE DEL ARTÍCULO</label>
+                <input type="text" id="p-name" placeholder="PANTALÓN URBAN...">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group"><label>PRECIO (MXN)</label><input type="number" id="p-price" placeholder="1500">
+                </div>
+                <div class="form-group"><label>STOCK DISPONIBLE</label><input type="number" id="p-stock"
+                        placeholder="20"></div>
+            </div>
+
+            <div class="form-group">
+                <label>CATEGORÍA</label>
+                <input type="text" id="p-cat" placeholder="SUDADERAS, PANTALONES...">
+            </div>
+
+            <div class="form-group">
+                <label>SUBIR IMAGEN DEL PRODUCTO (JPG/PNG)</label>
+                <input type="file" id="p-image-file" accept="image/png, image/jpeg">
+                <!-- Mostraremos preview o url si ya tiene -->
+                <div id="p-image-preview" style="margin-top: 1rem; color: #888; font-size: 0.7rem;">Sin imagen nueva, se
+                    mantendrá la actual.</div>
+                <input type="hidden" id="p-image-base64">
+            </div>
+
+            <div class="form-group">
+                <label>DESCRIPCIÓN</label>
+                <textarea id="p-desc" placeholder="Detalles de la prenda..."
+                    style="height: 100px; resize: none;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button onclick="saveProduct()" class="btn-chrome" style="flex:1;">GUARDAR</button>
+                <button onclick="closeModal()"
+                    style="padding: 1rem; background: transparent; border: 1px solid #333; color: #fff; cursor:pointer; flex: 1;">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/store.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        // Navegación en pestañas
+        function showTab(id) {
+            document.querySelectorAll('main > div').forEach(div => div.style.display = 'none');
+            document.querySelectorAll('.admin-nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('tab-' + id).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        // Lógica Acceso Seguro
+        document.getElementById('admin-pass').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                if (e.target.value === 'LUNACITY2026') {
+                    document.getElementById('auth-overlay').style.display = 'none';
+                } else {
+                    alert('ACCESO DENEGADO - CLAVE INCORRECTA');
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

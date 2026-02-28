@@ -1,0 +1,295 @@
+/* LUNA CITY - CORE DESIGN SYSTEM 2026 */
+:root {
+    --bg-deep: #050505;
+    --bg-card: #0a0a0a;
+    --chrome: linear-gradient(135deg, #f0f0f0 0%, #888 50%, #fff 100%);
+    --silver: #silver;
+    --accent: #eee;
+    --text-main: #ffffff;
+    --text-muted: #666;
+    --border: rgba(255, 255, 255, 0.08);
+    --glass: rgba(255, 255, 255, 0.03);
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Background Logo Watermark */
+body::after {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70vh;
+    height: 70vh;
+    background: url('../assets/images/logo.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.03;
+    z-index: -10;
+    pointer-events: none;
+    clip-path: circle(49%);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 2.5rem 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+nav.scrolled {
+    padding: 1.2rem 0;
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    font-weight: 500;
+}
+
+.nav-links a {
+    opacity: 0.5;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    opacity: 1;
+}
+
+.logo img {
+    height: 45px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+    clip-path: circle(49%);
+    border-radius: 50%;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 1.2rem;
+}
+
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background: #fff;
+    color: #000;
+    font-size: 0.6rem;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 900;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 12vw, 9rem);
+    text-transform: uppercase;
+    line-height: 0.9;
+    background: var(--chrome);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.05em;
+    font-weight: 900;
+}
+
+/* Buttons */
+.btn-chrome {
+    background: #fff;
+    color: #000;
+    padding: 1.2rem 3rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    border: none;
+}
+
+.btn-chrome:hover {
+    background: #111;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+/* Product Grid */
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+.product-card:hover {
+    border-color: #444;
+    transform: translateY(-10px);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    background: #000;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 1s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+/* Sections */
+section {
+    padding: 10rem 0;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    text-transform: uppercase;
+    margin-bottom: 5rem;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    padding: 8rem 0 4rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    opacity: 0.5;
+}
+
+.admin-access {
+    opacity: 0.05;
+    font-size: 0.6rem;
+    margin-top: 5rem;
+    display: inline-block;
+}
+
+.admin-access:hover {
+    opacity: 0.5;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate {
+    animation: fadeIn 1s ease forwards;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+    }
+}

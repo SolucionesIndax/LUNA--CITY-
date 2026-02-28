@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHECKOUT | LUNA CITY</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Outfit:wght@800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        input,
+        select {
+            width: 100%;
+            padding: 1.2rem;
+            background: #080808;
+            border: 1px solid #1a1a1a;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #555;
+            outline: none;
+        }
+
+        label {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+            color: #444;
+            margin-bottom: 0.5rem;
+        }
+
+        .pay-option {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pay-option.active {
+            border-color: #fff !important;
+            color: #fff !important;
+        }
+
+        .paypal-container {
+            margin-top: 2rem;
+            display: none;
+            filter: grayscale(1) invert(1);
+            transition: 0.3s;
+        }
+
+        .paypal-container:hover {
+            filter: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="scrolled">
+        <div class="container nav-content">
+            <div class="logo" style="margin: 0 auto;"><a href="index.html"><img src="assets/images/logo.png" alt="LC"
+                        style="height: 40px;"></a></div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 15rem;">
+        <div class="container" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 8rem;">
+            <div>
+                <h2
+                    style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 4rem; text-transform: uppercase;">
+                    Datos de Envío</h2>
+                <form id="checkout-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div><label>Nombre Completo</label><input type="text" id="names" required></div>
+                        <div><label>Teléfono (Ej: 3325933748)</label><input type="text" id="phone" required></div>
+                    </div>
+                    <label>Correo Electrónico</label><input type="email" id="email" required>
+                    <label>Dirección de Envío Completa</label><input type="text" id="address" required>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div><label>Ciudad</label><input type="text" id="city" required></div>
+                        <div><label>Código Postal</label><input type="text" id="zip" required></div>
+                    </div>
+
+                    <h2
+                        style="font-family: var(--font-heading); font-size: 2rem; margin: 4rem 0 3rem; text-transform: uppercase;">
+                        Método de Pago</h2>
+                    <div style="display: flex; gap: 1.5rem;">
+                        <button type="button" class="pay-option active" id="btn-wa"
+                            style="flex:1; padding: 2rem; background: #080808; border: 1px solid #fff; color: white;">WHATSAPP
+                            DIRECTO</button>
+                        <button type="button" class="pay-option" id="btn-pp"
+                            style="flex:1; padding: 2rem; background: #080808; border: 1px solid #111; color: #444;">PAYPAL
+                            / TARJETA</button>
+                    </div>
+
+                    <button type="submit" id="main-submit" class="btn-chrome"
+                        style="width: 100%; margin-top: 3rem; padding: 2rem;">COMPLETAR PEDIDO</button>
+
+                    <!-- Integración PayPal (oculto por defecto) -->
+                    <div id="paypal-button-container" class="paypal-container"></div>
+                </form>
+            </div>
+
+            <div style="background: #030303; padding: 3rem; border: 1px solid #111; height: fit-content;">
+                <h3 style="text-transform: uppercase; font-size: 1rem; margin-bottom: 3rem;">Resumen de Compra</h3>
+                <div id="summary-items"></div>
+                <div style="border-top: 1px solid #111; margin-top: 3rem; padding-top: 2rem;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem;">
+                        <span>TOTAL</span>
+                        <span id="summary-total">$0.00 MXN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts locales -->
+    <script src="js/store.js"></script>
+    <script src="js/cart.js"></script>
+
+    <!-- Script Oficial de PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=MXN"></script>
+
+    <script>
+        let selectedMethod = 'wa';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('summary-items');
+            const totalVal = document.getElementById('summary-total');
+
+            if (window.Cart.items.length === 0) {
+                window.location.href = 'shop.html';
+                return;
+            }
+
+            container.innerHTML = window.Cart.items.map(item => `
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 1rem;">
+                    <span>${item.name} x${item.qty} (${item.size})</span>
+                    <span>$${item.price * item.qty}.00</span>
+                </div>
+            `).join('');
+
+            totalVal.innerText = `$${window.Cart.getTotal()}.00 MXN`;
+
+            // Inicializar PayPal
+            initPayPal();
+        });
+
+        // Alternar botones de pago
+        document.getElementById('btn-wa').addEventListener('click', function () {
+            selectedMethod = 'wa';
+            this.classList.add('active');
+            this.style.borderColor = '#fff';
+            this.style.color = '#fff';
+
+            document.getElementById('btn-pp').classList.remove('active');
+            document.getElementById('btn-pp').style.borderColor = '#111';
+            document.getElementById('btn-pp').style.color = '#444';
+
+            document.getElementById('main-submit').style.display = 'block';
+            document.getElementById('paypal-button-container').style.display = 'none';
+        });
+
+        document.getElementById('btn-pp').addEventListener('click', function () {
+            selectedMethod = 'pp';
+            this.classList.add('active');
+            this.style.borderColor = '#fff';
+            this.style.color = '#fff';
+
+            document.getElementById('btn-wa').classList.remove('active');
+            document.getElementById('btn-wa').style.borderColor = '#111';
+            document.getElementById('btn-wa').style.color = '#444';
+
+            document.getElementById('main-submit').style.display = 'none';
+            document.getElementById('paypal-button-container').style.display = 'block';
+        });
+
+        function collectCustomerData() {
+            return {
+                name: document.getElementById('names').value || 'Cliente PayPal',
+                phone: document.getElementById('phone').value || 'No provisto',
+                email: document.getElementById('email').value || 'No provisto',
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                zip: document.getElementById('zip').value,
+                orderId: 'LC-' + Math.floor(100000 + Math.random() * 900000)
+            };
+        }
+
+        function processOrder(data, methodType) {
+            let message = `🚀 *NUEVO PEDIDO LUNA CITY*\n\n`;
+            message += `🆔 *Orden:* ${data.orderId}\n`;
+            message += `💳 *Método:* ${methodType}\n`;
+            message += `👤 *Cliente:* ${data.name}\n`;
+            message += `📍 *Dirección:* ${data.address}, ${data.city} (${data.zip})\n`;
+            message += `📞 *Teléfono:* ${data.phone}\n\n`;
+            message += `🛍 *PRODUCTOS:*\n`;
+
+            window.Cart.items.forEach(item => {
+                message += `- ${item.name} [Talla: ${item.size}] x${item.qty} ($${item.price * item.qty})\n`;
+            });
+
+            message += `\n💰 *TOTAL:* $${window.Cart.getTotal()}.00 MXN\n\n`;
+            message += `_Gracias por dominar la noche._`;
+
+            // Enviar a WhatsApp configurado en Settings
+            const waNumber = window.Store.settings.whatsapp || "3325933748";
+            const whatsappUrl = `https://wa.me/52${waNumber}?text=${encodeURIComponent(message)}`;
+
+            // Loguear orden en local para panel Admin
+            const orders = JSON.parse(localStorage.getItem('lc_orders') || '[]');
+            orders.unshift({ ...data, items: [...window.Cart.items], total: window.Cart.getTotal(), status: methodType === 'PAYPAL' ? 'Pagado' : 'Procesando' });
+            localStorage.setItem('lc_orders', JSON.stringify(orders));
+
+            window.Cart.items = [];
+            window.Cart.save();
+
+            window.open(whatsappUrl, '_blank');
+            window.location.href = 'success.html?id=' + data.orderId;
+        }
+
+        // Evento formulario manual (WhatsApp)
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (selectedMethod !== 'wa') return;
+            const data = collectCustomerData();
+            processOrder(data, 'WHATSAPP DIRECTO');
+        });
+
+        // Configuración PayPal SDK
+        function initPayPal() {
+            if (window.paypal) {
+                paypal.Buttons({
+                    createOrder: function (data, actions) {
+                        // Obligar validar formulario primero
+                        const form = document.getElementById('checkout-form');
+                        if (!form.checkValidity()) {
+                            form.reportValidity();
+                            return null; // Detiene PayPal si faltan datos
+                        }
+                        return actions.order.create({
+                            purchase_units: [{
+                                amount: {
+                                    value: window.Cart.getTotal().toString(),
+                                    currency_code: 'MXN'
+                                }
+                            }]
+                        });
+                    },
+                    onApprove: function (data, actions) {
+                        return actions.order.capture().then(function (details) {
+                            alert('Pago completado con éxito por ' + details.payer.name.given_name);
+                            const customerData = collectCustomerData();
+                            processOrder(customerData, 'PAYPAL (PAGADO)');
+                        });
+                    },
+                    onError: function (err) {
+                        console.error('Error de PayPal:', err);
+                        alert("Hubo un error al procesar el pago con PayPal.");
+                    }
+                }).render('#paypal-button-container');
+            }
+        }
+    </script>
+</body>
+
+</html>
